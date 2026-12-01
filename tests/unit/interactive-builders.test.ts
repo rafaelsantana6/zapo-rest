@@ -164,7 +164,7 @@ describe('interactive raw proto builders', () => {
     expect(buildButtons(input).documentWithCaptionMessage).toBeDefined()
     expect(buildButtons({ ...input, groupSafe: false }, { isGroup: true }).documentWithCaptionMessage).toBeDefined()
   })
-  it('builds single_select with globally distinct default IDs and empty wire fields', () => {
+  it('builds a listMessage with globally distinct default IDs', () => {
     const actual = buildList(
       SendListBodySchema.parse({
         to,
@@ -177,15 +177,20 @@ describe('interactive raw proto builders', () => {
         ],
       }),
     )
-    const payload = {
-      title: 'Menu',
-      sections: [
-        { title: 'One', rows: [{ header: '', title: 'A', description: '', id: 'row_1_1' }] },
-        { title: 'Two', rows: [{ header: '', title: 'B', description: 'Description', id: 'b' }] },
-      ],
-    }
-    expect(actual).toEqual(flow([button('single_select', payload)], 'Choose', 'Shop'))
-    expect(params(actual)).toEqual(payload)
+    expect(actual).toStrictEqual({
+      listMessage: {
+        description: 'Choose',
+        footerText: 'Shop',
+        buttonText: 'Menu',
+        listType: proto.Message.ListMessage.ListType.SINGLE_SELECT,
+        sections: [
+          { title: 'One', rows: [{ rowId: 'row_1_1', title: 'A' }] },
+          { title: 'Two', rows: [{ rowId: 'b', title: 'B', description: 'Description' }] },
+        ],
+      },
+    })
+    expect(proto.Message.decode(proto.Message.encode(actual).finish()).listMessage?.sections).toHaveLength(2)
+    expect(encoder.resolveButtonAddonKind(actual)).toBe('list')
   })
   it('places uploaded image/video descriptors in carousel headers', () => {
     const input = SendCarouselBodySchema.parse({

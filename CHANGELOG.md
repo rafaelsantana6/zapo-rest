@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `POST /v1/messages/list` now sends a `listMessage` instead of a native-flow `single_select`, which did not render on iOS or WhatsApp Web. The request schema is unchanged. Replies now arrive as `list_response`, and the sent message no longer carries the `interactive` native-flow params in webhook/SSE payloads.
+
 ## [0.12.0] - 2026-11-06
 
 ### Fixed

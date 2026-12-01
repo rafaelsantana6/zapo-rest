@@ -54,16 +54,15 @@ describe('interactive reply ID collisions', () => {
         { title: 'Two', rows: [{ title: 'Third' }] },
       ],
     })
-    const button = buildList(input).interactiveMessage?.nativeFlowMessage?.buttons?.[0]
-    expect(JSON.parse(button?.buttonParamsJson ?? '{}').sections).toEqual([
+    expect(buildList(input).listMessage?.sections).toEqual([
       {
         title: 'One',
         rows: [
-          { header: '', title: 'First', description: '', id: 'row_1_1' },
-          { header: '', title: 'Second', description: '', id: 'row_2_1' },
+          { rowId: 'row_1_1', title: 'First' },
+          { rowId: 'row_2_1', title: 'Second' },
         ],
       },
-      { title: 'Two', rows: [{ header: '', title: 'Third', description: '', id: 'row_2_1_2' }] },
+      { title: 'Two', rows: [{ rowId: 'row_2_1_2', title: 'Third' }] },
     ])
   })
   it('allocates distinct quick-reply IDs across carousel cards', () => {

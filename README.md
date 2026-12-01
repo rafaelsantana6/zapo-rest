@@ -444,7 +444,7 @@ POST /v1/instances/:name/messages/{text,reply,image,…}
 POST /v1/messages/{text,reply,image,…}          # instance key
 POST /v1/messages/buttons                     # 1–3 response buttons; optional groupSafe
 POST /v1/messages/interactive                 # quick_reply / url / copy / call / catalog
-POST /v1/messages/list                        # single_select; 1–10 sections, 10 total rows
+POST /v1/messages/list                        # listMessage; 1–10 sections, 10 total rows
 POST /v1/messages/carousel                    # 2–10 uploaded image/video cards
 POST /v1/messages/native-form                 # phone-created form, 1:1 only; returns flowToken
 POST /v1/messages/pix                         # payment_info static PIX key card

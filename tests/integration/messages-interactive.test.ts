@@ -105,7 +105,7 @@ describe('interactive/business message routes', () => {
     if (path === 'buttons') expect(sent().documentWithCaptionMessage).toBeDefined()
     else expect(sent().interactiveMessage?.nativeFlowMessage?.buttons?.[0]?.name).toBe('quick_reply')
   })
-  it('sends single_select and validates total row count', async () => {
+  it('sends a listMessage and validates total row count', async () => {
     const payload = {
       to,
       body: 'Choose',
@@ -113,10 +113,12 @@ describe('interactive/business message routes', () => {
       sections: [{ title: 'Products', rows: [{ title: 'Hat' }] }],
     }
     expect((await post('list', payload)).statusCode).toBe(200)
-    expect(parameters()).toEqual({
-      title: 'Menu',
-      sections: [{ title: 'Products', rows: [{ header: '', title: 'Hat', description: '', id: 'row_1_1' }] }],
+    expect(sent().listMessage).toMatchObject({
+      description: 'Choose',
+      buttonText: 'Menu',
+      sections: [{ title: 'Products', rows: [{ rowId: 'row_1_1', title: 'Hat' }] }],
     })
+    expect(sent()).not.toHaveProperty('interactiveMessage')
     expect((await post('list', { ...payload, sections: [] })).statusCode).toBe(400)
   })
   it('uploads each carousel media through zapo and places the descriptors in headers', async () => {
