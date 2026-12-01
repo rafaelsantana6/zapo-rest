@@ -87,6 +87,7 @@ services:
       AUTO_CONNECT_ON_BOOT: 'true'
       RECONNECT_MAX_ATTEMPTS: '10'
       WEBHOOK_TIMEOUT_MS: '5000'
+      WEBHOOK_ALLOW_HTTP: ${WEBHOOK_ALLOW_HTTP:-false}
       VOIP_MAX_CONCURRENT_CALLS: '10'
       VOIP_END_CALL_ON_WS_CLOSE: 'false'
       MEDIA_TMP_DIR: /tmp/zapo-rest-media

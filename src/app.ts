@@ -240,6 +240,7 @@ export async function buildApp(deps: BuildAppDeps) {
     await app.register(webhookRoutes, {
       manager: deps.manager,
       webhookRepo: deps.webhookRepo,
+      env: deps.env,
     })
   }
 

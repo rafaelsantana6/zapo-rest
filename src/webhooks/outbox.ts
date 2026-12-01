@@ -4,6 +4,7 @@ import { ulid } from 'ulid'
 import type { Env } from '~/config/env'
 import { getLogger } from '~/lib/logger'
 import { assertPublicUrl } from '~/lib/ssrf-guard'
+import { isWebhookHttpAllowed } from '~/webhooks/allow-http'
 import type { RetryPolicy, WebhookConfigRecord, WebhookCustomHeader, WebhookPayloadEnvelope } from './types'
 
 type OutboxRow = {
@@ -25,7 +26,7 @@ type OutboxRow = {
 
 type OutboxEnv = Pick<
   Env,
-  'WEBHOOK_TIMEOUT_MS' | 'WEBHOOK_WORKER_INTERVAL_MS' | 'WEBHOOK_DEFAULT_ATTEMPTS' | 'NODE_ENV'
+  'WEBHOOK_TIMEOUT_MS' | 'WEBHOOK_WORKER_INTERVAL_MS' | 'WEBHOOK_DEFAULT_ATTEMPTS' | 'NODE_ENV' | 'WEBHOOK_ALLOW_HTTP'
 >
 
 /** Max deliveries in flight at once so one slow endpoint can't stall the batch. */
@@ -65,7 +66,7 @@ export class WebhookOutbox {
     private readonly pool: pg.Pool,
     private readonly env: OutboxEnv,
   ) {
-    this.allowHttp = env.NODE_ENV !== 'production'
+    this.allowHttp = isWebhookHttpAllowed(env)
   }
 
   start(): void {
