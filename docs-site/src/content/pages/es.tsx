@@ -1656,6 +1656,11 @@ DELETE /v1/chats/:chatId/messages/:messageId/for-me?deleteMedia=true`}
           incluyen action y deleted; deleted=true indica que se eliminó la fila de la conversación. No se añade otro
           nombre de evento ni transporte.
         </p>
+        <p>
+          En producción, la URL del webhook debe ser <code>https://</code>. <code>WEBHOOK_ALLOW_HTTP=true</code> también
+          acepta <code>http://</code>: el contenido de los mensajes y los headers personalizados viajan sin cifrar. Los
+          hosts privados/loopback siguen bloqueados y la descarga de medios sigue solo en HTTPS.
+        </p>
         <InteractiveWebhookGuide locale="es" />
       </>
     ),

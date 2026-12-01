@@ -4,6 +4,7 @@ import { realtimeBus } from '~/events/bus'
 import type { InstanceRecord } from '~/instances/types'
 import { getLogger } from '~/lib/logger'
 import { assertPublicUrl } from '~/lib/ssrf-guard'
+import { isWebhookHttpAllowed } from '~/webhooks/allow-http'
 import type { CacheClient } from '~/redis/client'
 import { cacheKey } from '~/redis/client'
 import type { WebhookOutbox } from './outbox'
@@ -58,7 +59,7 @@ export type WebhookPayload = {
 }
 
 export type WebhookDispatcherDeps = {
-  env: Pick<Env, 'WEBHOOK_TIMEOUT_MS' | 'WEBHOOK_DEFAULT_ATTEMPTS' | 'NODE_ENV'>
+  env: Pick<Env, 'WEBHOOK_TIMEOUT_MS' | 'WEBHOOK_DEFAULT_ATTEMPTS' | 'NODE_ENV' | 'WEBHOOK_ALLOW_HTTP'>
   webhookRepo?: WebhookConfigRepo
   outbox?: WebhookOutbox
   cache?: CacheClient
@@ -69,6 +70,7 @@ export class WebhookDispatcher {
   private readonly env: Pick<Env, 'WEBHOOK_TIMEOUT_MS'> & {
     WEBHOOK_DEFAULT_ATTEMPTS?: number
     NODE_ENV?: Env['NODE_ENV']
+    WEBHOOK_ALLOW_HTTP?: boolean
   }
   private readonly allowHttp: boolean
   private readonly webhookRepo?: WebhookConfigRepo
@@ -86,7 +88,7 @@ export class WebhookDispatcher {
       this.env = deps
     }
     // Injected env wins; fall back to process env for the backward-compat path.
-    this.allowHttp = (this.env.NODE_ENV ?? process.env.NODE_ENV) !== 'production'
+    this.allowHttp = isWebhookHttpAllowed(this.env)
   }
 
   /**

@@ -5,6 +5,7 @@ import type { Env } from '~/config/env'
 import type { InstanceManager } from '~/instances/manager'
 import { notFound } from '~/lib/errors'
 import { assertPublicUrl } from '~/lib/ssrf-guard'
+import { isWebhookHttpAllowed } from '~/webhooks/allow-http'
 import type { WebhookConfigRepo } from '~/webhooks/repo'
 import { toPublicWebhook, WEBHOOK_EVENTS } from '~/webhooks/types'
 
@@ -35,14 +36,14 @@ const WebhookIdParams = z.object({
 export type WebhookRoutesDeps = {
   manager: InstanceManager
   webhookRepo: WebhookConfigRepo
-  env?: Pick<Env, 'NODE_ENV'>
+  env?: Pick<Env, 'NODE_ENV' | 'WEBHOOK_ALLOW_HTTP'>
 }
 
 export const webhookRoutes: FastifyPluginAsync<WebhookRoutesDeps> = async (app, deps) => {
   const { manager, webhookRepo } = deps
-  // Block registering internal/loopback destinations up front; plain http is
-  // only tolerated outside production. Delivery re-validates defensively too.
-  const allowHttp = (deps.env?.NODE_ENV ?? process.env.NODE_ENV) !== 'production'
+  // Block registering internal/loopback destinations up front; plain http needs
+  // non-production or WEBHOOK_ALLOW_HTTP. Delivery re-validates defensively too.
+  const allowHttp = isWebhookHttpAllowed(deps.env)
 
   app.get(
     scopedInstancePaths('/webhooks'),

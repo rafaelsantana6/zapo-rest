@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `WEBHOOK_ALLOW_HTTP` (default `false`): accept `http://` webhook URLs when `NODE_ENV=production`, on registration, update and delivery. Payloads then travel unencrypted. Private/loopback destinations stay blocked and media downloads stay HTTPS-only.
+
 ## [0.12.0] - 2026-11-06
 
 ### Fixed

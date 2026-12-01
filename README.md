@@ -593,6 +593,8 @@ Envelope:
 
 HMAC headers: `X-Webhook-Hmac` / `X-Webhook-Hmac-Sha512` (hex SHA-512 of body).
 
+With `NODE_ENV=production`, webhook URLs must be `https://`. Set `WEBHOOK_ALLOW_HTTP=true` to also accept `http://`; message content and custom headers then travel unencrypted. Private/loopback hosts stay blocked and media downloads stay HTTPS-only.
+
 ### BR nono dígito / JID
 
 Same idea as local createJid + batch usync variants:

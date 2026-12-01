@@ -29,6 +29,7 @@ export function makeEnv(overrides: Partial<Env> = {}): Env {
     S3_FORCE_PATH_STYLE: true,
     WEBHOOK_WORKER_INTERVAL_MS: 60_000,
     WEBHOOK_DEFAULT_ATTEMPTS: 5,
+    WEBHOOK_ALLOW_HTTP: false,
     MEDIA_REDIRECT_DOWNLOADS: true,
     MEDIA_PRESIGN_TTL_SECONDS: 3600,
     RATE_LIMIT_ENABLED: false,

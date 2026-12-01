@@ -1629,6 +1629,11 @@ DELETE /v1/chats/:chatId/messages/:messageId/for-me?deleteMedia=true`}
           pinned, muted, ISO muteUntil, locked, archived). ClearChat/DeleteChat/DeleteMessageForMe carry action and
           deleted; deleted=true means the chat row was removed. No new event name or transport is added.
         </p>
+        <p>
+          In production, webhook URLs must be <code>https://</code>. <code>WEBHOOK_ALLOW_HTTP=true</code> also accepts{' '}
+          <code>http://</code>: message content and custom headers then travel unencrypted. Private/loopback hosts stay
+          blocked and media downloads stay HTTPS-only.
+        </p>
         <InteractiveWebhookGuide locale="en" />
       </>
     ),

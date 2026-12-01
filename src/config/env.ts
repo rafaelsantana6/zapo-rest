@@ -175,6 +175,11 @@ const envSchema = z
     // Webhook worker
     WEBHOOK_WORKER_INTERVAL_MS: z.coerce.number().int().positive().default(2000),
     WEBHOOK_DEFAULT_ATTEMPTS: z.coerce.number().int().positive().default(5),
+    /**
+     * Accept `http://` webhook URLs in production (default false: HTTPS only).
+     * Payloads and custom headers then travel unencrypted.
+     */
+    WEBHOOK_ALLOW_HTTP: boolFromString.default(false),
 
     /**
      * Comma-separated browser origins allowed by CORS (e.g. `https://app.example.com,http://localhost:5173`).
