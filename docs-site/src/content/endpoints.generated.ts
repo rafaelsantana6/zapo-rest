@@ -642,7 +642,7 @@ export const ENDPOINTS: EndpointDoc[] = [
     path: '/v1/messages/list',
     summary: 'Send list message',
     description:
-      'single_select native flow: 1–10 sections, 1–10 rows in total; generated row IDs include section and row indexes.',
+      'listMessage (single select): 1–10 sections, 1–10 rows in total; generated row IDs include section and row indexes.',
     tags: ['Messages'],
     security: true,
     params: [],
